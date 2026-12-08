@@ -22,6 +22,7 @@ const config = {
           database: process.env.DB_NAME,
         }),
     ...(useSsl ? { ssl: { rejectUnauthorized: false } } : {}),
+    schema: process.env.DB_SCHEMA || 'public',
     entities: ['dist/**/*.entity{.ts,.js}'],
     autoLoadEntities: true,
     logging: process.env.NODE_ENV !== 'production',
