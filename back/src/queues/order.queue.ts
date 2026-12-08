@@ -1,5 +1,5 @@
 import { Queue, Worker, Job } from 'bullmq';
-import { redisOptions } from '../config/redis.config';
+import { isRedisConfigured, redisOptions } from '../config/redis.config';
 import nodemailer from 'nodemailer';
 
 export interface OrderJobData {
@@ -10,20 +10,26 @@ export interface OrderJobData {
   products: { id: string; name: string; price: number }[];
 }
 
-export const orderQueue = new Queue('orderQueue', {
-  connection: redisOptions as any,
-  defaultJobOptions: {
-    attempts: 3,
-    backoff: {
-      type: 'exponential',
-      delay: 2000,
-    },
-    removeOnComplete: 1000,
-    removeOnFail: 5000,
-  },
-});
+export const orderQueue = isRedisConfigured
+  ? new Queue('orderQueue', {
+      connection: redisOptions as any,
+      defaultJobOptions: {
+        attempts: 3,
+        backoff: {
+          type: 'exponential',
+          delay: 2000,
+        },
+        removeOnComplete: 1000,
+        removeOnFail: 5000,
+      },
+    })
+  : null;
 
 export async function dispatchOrderProcessingJob(data: OrderJobData): Promise<void> {
+  if (!orderQueue) {
+    await processOrderNotification(data).catch(() => {});
+    return;
+  }
   try {
     await orderQueue.add('processOrderConfirmation', data);
     console.log(`📥 [BullMQ] Tarea de orden #${data.orderId} encolada exitosamente`);
@@ -71,6 +77,10 @@ export async function processOrderNotification(data: OrderJobData): Promise<void
 }
 
 export function startOrderWorker() {
+  if (!isRedisConfigured) {
+    console.log('ℹ️ [BullMQ] Redis no configurado; usando procesamiento síncrono fallback');
+    return null;
+  }
   try {
     const worker = new Worker(
       'orderQueue',

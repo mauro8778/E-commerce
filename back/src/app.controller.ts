@@ -1,7 +1,6 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Redirect } from '@nestjs/common';
 import { AppService } from './app.service';
-import { ApiTags } from '@nestjs/swagger';
-
+import { ApiExcludeEndpoint, ApiTags } from '@nestjs/swagger';
 
 @ApiTags('appModule')
 @Controller()
@@ -9,7 +8,18 @@ export class AppController {
   constructor(private readonly appService: AppService) {}
 
   @Get()
-  getHello(): string {
-    return this.appService.getHello();
+  @Redirect('/docs', 302)
+  @ApiExcludeEndpoint()
+  redirectToDocs() {
+    return;
+  }
+
+  @Get('health')
+  getHealth() {
+    return {
+      status: 'OK',
+      service: 'E-Commerce Enterprise API',
+      timestamp: new Date().toISOString(),
+    };
   }
 }

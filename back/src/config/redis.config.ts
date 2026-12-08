@@ -1,16 +1,43 @@
 import Redis, { RedisOptions } from 'ioredis';
 
-export const redisOptions: RedisOptions = {
-  host: process.env.REDIS_HOST || 'localhost',
-  port: parseInt(process.env.REDIS_PORT || '6379', 10),
-  password: process.env.REDIS_PASSWORD || undefined,
-  maxRetriesPerRequest: null, // Requerido por BullMQ
-  enableReadyCheck: false,
-  retryStrategy(times) {
-    return Math.min(times * 100, 3000);
-  },
-  lazyConnect: true,
-};
+export const isRedisConfigured = Boolean(
+  process.env.REDIS_URL ||
+    (process.env.REDIS_HOST && process.env.REDIS_HOST !== 'localhost') ||
+    process.env.NODE_ENV !== 'production',
+);
+
+function buildRedisOptions(): RedisOptions {
+  const base: RedisOptions = {
+    maxRetriesPerRequest: null, // Requerido por BullMQ
+    enableReadyCheck: false,
+    retryStrategy(times) {
+      if (!isRedisConfigured) return null;
+      return Math.min(times * 100, 3000);
+    },
+    lazyConnect: true,
+  };
+
+  if (process.env.REDIS_URL) {
+    const parsed = new URL(process.env.REDIS_URL);
+    return {
+      ...base,
+      host: parsed.hostname,
+      port: parseInt(parsed.port || '6379', 10),
+      username: parsed.username || undefined,
+      password: parsed.password || undefined,
+      tls: parsed.protocol === 'rediss:' ? {} : undefined,
+    };
+  }
+
+  return {
+    ...base,
+    host: process.env.REDIS_HOST || 'localhost',
+    port: parseInt(process.env.REDIS_PORT || '6379', 10),
+    password: process.env.REDIS_PASSWORD || undefined,
+  };
+}
+
+export const redisOptions: RedisOptions = buildRedisOptions();
 
 export const redisClient = new Redis(redisOptions);
 
