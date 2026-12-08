@@ -6,8 +6,11 @@
 [![Redis](https://img.shields.io/badge/Redis-7.x-red.svg)](https://redis.io/)
 [![BullMQ](https://img.shields.io/badge/BullMQ-Queues-orange.svg)](https://bullmq.io/)
 [![Gemini AI](https://img.shields.io/badge/Google_Gemini-2.0_Flash-purple.svg)](https://ai.google.dev/)
-[![Swagger](https://img.shields.io/badge/Swagger-OpenAPI_3.0-85EA2D.svg?logo=swagger&logoColor=black)](http://localhost:3006/docs)
+[![Swagger](https://img.shields.io/badge/Swagger-OpenAPI_3.0-85EA2D.svg?logo=swagger&logoColor=black)](https://ecommerce-enterprise-api.onrender.com/docs)
 [![Docker](https://img.shields.io/badge/Docker-Multi--stage-2496ED.svg)](https://www.docker.com/)
+
+> 🚀 **Live API & Swagger Docs:** https://ecommerce-enterprise-api.onrender.com/docs  
+> 💚 **Healthcheck:** https://ecommerce-enterprise-api.onrender.com/health *(Render Free tier puede tardar ~30–50s en despertar tras inactividad)*
 
 Plataforma backend de comercio electrónico de grado empresarial construida con **NestJS**, diseñada para alta concurrencia en eventos de ventas masivas (*Flash Sales / Black Friday*), con **transacciones ACID y bloqueos pesimistas para impedir sobreventa de inventario (*over-selling*)**, **estrategia de caché con Redis**, **procesamiento asíncrono mediante BullMQ**, y un **motor de Inteligencia Artificial impulsado por Google Gemini**.
 
