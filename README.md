@@ -69,10 +69,10 @@ flowchart TD
 - **`POST /ai/recommendations`:** Analiza los productos presentes en el carrito y sugiere los 3 artículos complementarios más relevantes (*Cross-Selling*) con justificación de compra.
 - **`POST /ai/search`:** Permite al usuario buscar productos mediante lenguaje coloquial (ej: *"auriculares bluetooth para salir a correr con cancelación de ruido"*), deduciendo la categoría y filtrando el catálogo semánticamente.
 
-### 5. 🔒 Ciberseguridad y DevSecOps Silencioso
+### 5. 🔒 Seguridad y DevSecOps
 - **Protección Perimetral:** Cabeceras de seguridad con `Helmet`, protección contra contaminación de parámetros con `hpp` y limitación de tasa con `@nestjs/throttler`.
 - **Protección de Datos:** Las credenciales y claves privadas de Cloudinary y base de datos se desacoplaron a `.env.example` protegidas por `.gitignore`.
-- **DevSecOps Silencioso:** Pipeline en GitHub Actions (`security.yml`) que audita vulnerabilidades con `CodeQL` y `npm audit` **sin enviar correos ni generar alertas ruidosas**.
+- **Pipeline de Seguridad:** Integración continua en GitHub Actions (`security.yml`) con análisis estático `CodeQL` y auditoría de dependencias con `npm audit`.
 
 ---
 
